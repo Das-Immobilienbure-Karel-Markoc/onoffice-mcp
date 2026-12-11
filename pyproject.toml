@@ -1,0 +1,29 @@
+[project]
+name = "onoffice-mcp"
+version = "0.2.8"
+description = "MCP server for the onOffice enterprise API"
+requires-python = ">=3.10"
+dependencies = [
+    # Obergrenze ist Absicht: mcp 2.x hat die Dekorator-API von `Server`
+    # (list_tools/call_tool) entfernt, die server.py nutzt. Ohne Deckel zieht
+    # eine frische Installation 2.x und der Server stürzt beim Start ab.
+    "mcp>=1.27.1,<2.0.0",
+]
+
+[project.scripts]
+onoffice-mcp = "onoffice_mcp.__main__:main"
+onoffice-mcp-setup = "onoffice_mcp.setup_wizard:main"
+onoffice-mcp-doctor = "onoffice_mcp.healthcheck:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/onoffice_mcp"]
+# Google Drive und Dropbox setzen Ordner-Badges als macOS-Custom-Icons und legen
+# dafuer in jedem Ordner eine 0-Byte-Datei "Icon\r" ab. Landet sie im Wheel,
+# bricht die Installation ab: uv lehnt den Dateinamen ab ("Archive contains
+# unacceptable filename"). Betrifft jeden Kunden, der den Ordner in einen
+# synchronisierten Pfad legt — also z. B. in die Dokumente.
+exclude = ["**/Icon*", "**/.DS_Store", "**/desktop.ini", "**/Thumbs.db"]
