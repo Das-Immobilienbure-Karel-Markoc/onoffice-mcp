@@ -475,3 +475,7 @@ Zeile den Ordner `%USERPROFILE%\.onoffice-mcp` im Explorer löschen.
 
 Im Workshop direkt fragen — danach:
 **Adrian Mutzhas · adrian@kyl.immo**
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).

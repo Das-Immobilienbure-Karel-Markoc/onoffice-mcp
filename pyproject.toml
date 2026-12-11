@@ -3,6 +3,8 @@ name = "onoffice-mcp"
 version = "0.2.8"
 description = "MCP server for the onOffice enterprise API"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     # Obergrenze ist Absicht: mcp 2.x hat die Dekorator-API von `Server`
     # (list_tools/call_tool) entfernt, die server.py nutzt. Ohne Deckel zieht
